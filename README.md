@@ -8,3 +8,5 @@ TUGAS LAB PEMROGRAMAN KELOMPOK 7
 3. Manuel Damar Rucira
 4. Achmad Habibie
 5. Samuel Pinondang Simanjuntak
+
+https://docs.google.com/document/d/1zF2rgCDtykTgl_5mZNZoK0zvo_zJnAw9qZf_HlaIf20/edit?tab=t.0#heading=h.qpqaabpqwa0i
