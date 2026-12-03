@@ -10,3 +10,7 @@ TUGAS LAB PEMROGRAMAN KELOMPOK 7
 5. Samuel Pinondang Simanjuntak
 
 https://docs.google.com/document/d/1zF2rgCDtykTgl_5mZNZoK0zvo_zJnAw9qZf_HlaIf20/edit?tab=t.0#heading=h.qpqaabpqwa0i
+
+Link Website 1 : http://pasarternak.biz.id/
+Link website 2 : https://optiklia.com/
+Link Website 3 : https://www.indonesiacharcoal.co.id/
