@@ -10,7 +10,7 @@ TUGAS LAB PEMROGRAMAN KELOMPOK 7
 5. Samuel Pinondang Simanjuntak
 
 Link Google Docs
-https://docs.google.com/document/d/1zF2rgCDtykTgl_5mZNZoK0zvo_zJnAw9qZf_HlaIf20/edit?tab=t.0#heading=h.qpqaabpqwa0i
+https://docs.google.com/document/d/1zF2rgCDtykTgl_5mZNZoK0zvo_zJnAw9qZf_HlaIf20/edit?usp=sharing
 
 Link Website 1 : https://mail-rain-dui-adapter.trycloudflare.com/
 
