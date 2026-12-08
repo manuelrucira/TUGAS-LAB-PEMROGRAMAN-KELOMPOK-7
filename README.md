@@ -16,7 +16,7 @@ Proyek ini mencakup proses identifikasi permasalahan bisnis, analisis kelayakan 
 | 2 | Fahrezi Naufal Syafiqi | 12010223140008 |
 | 3 | Manuel Damar Rucira | 12010223140009 |
 | 4 | Achmad Habibie | 12010223140051 |
-| 5 | Samuel Pinondang S. | 12010223140072 |
+| 5 | Samuel Pinondang Simanjuntak | 12010223140072 |
 
 ## Project Prototypes
 
