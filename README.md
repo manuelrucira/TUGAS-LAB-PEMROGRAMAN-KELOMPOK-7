@@ -2,7 +2,7 @@
 
 Repository ini merupakan dokumentasi proyek Startup Digital Kelompok 7 untuk memenuhi tugas Laboratorium Pemrograman, Program Studi Bisnis Digital, Fakultas Ekonomika dan Bisnis, Universitas Diponegoro.
 
-## 📌 Project Overview
+## Project Overview
 
 **Laporan Proyek Startup Digital: Identifikasi Permasalahan Bisnis, Analisis Kelayakan, Pengembangan Produk Teknologi, dan Validasi Product-Market Fit**
 
@@ -18,7 +18,7 @@ Proyek ini mencakup proses identifikasi permasalahan bisnis, analisis kelayakan 
 | 4 | Achmad Habibie | 12010223140051 |
 | 5 | Samuel Pinondang S. | 12010223140072 |
 
-## 🚀 Project Prototypes
+## Project Prototypes
 
 Berikut merupakan hasil pengembangan prototype website yang dibuat sebagai bagian dari proyek kelompok:
 
@@ -28,14 +28,14 @@ Berikut merupakan hasil pengembangan prototype website yang dibuat sebagai bagia
 | 2 | Prototype Website 2 – Optiklia | [Visit Website](https://optiklia.com/) |
 | 3 | Prototype Website 3 – Indonesia Charcoal | [Visit Website](https://www.indonesiacharcoal.co.id/) |
 
-## 📄 Project Documentation
+## Project Documentation
 
 Dokumentasi dan laporan lengkap proyek dapat diakses melalui tautan berikut:
 
 - [Laporan Tugas Lab Pemrograman Kelompok 7](https://github.com/user-attachments/files/34425610/TUGAS.LAB.PEMROGRAMAN.KELOMPOK.7.txt)
 - [Google Docs – Dokumentasi Proyek](https://docs.google.com/document/d/1zF2rgCDtykTgl_5mZNZoK0zvo_zJnAw9qZf_HlaIf20/edit?usp=sharing)
 
-## 🎓 Academic Information
+## Academic Information
 
 - **Program Studi:** Bisnis Digital
 - **Fakultas:** Fakultas Ekonomika dan Bisnis
