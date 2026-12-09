@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapak Rimba Outdoor | Rental Alat Gunung & Camping Semarang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tone.js untuk Suara Angin Pegunungan -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        earth: {
+                            50: '#FDFBF7',
+                            100: '#F7F1E8',
+                            200: '#EDE0CE',
+                            300: '#DFC6A7',
+                            400: '#CEA376',
+                            500: '#BD844F',
+                            600: '#A66B3B',
+                            700: '#885330',
+                            800: '#6E432A',
+                            900: '#5A3825',
+                            950: '#311C11',
+                        },
+                        forest: {
+                            500: '#4A6B53',
+                            600: '#3B5642',
+                            700: '#2E4434',
+                            900: '#1B291E',
+                        },
+                        amberpeak: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #F7F1E8; }
+        ::-webkit-scrollbar-thumb { background: #A66B3B; border-radius: 9999px; border: 2px solid #F7F1E8; }
+        ::-webkit-scrollbar-thumb:hover { background: #885330; }
+
+        .topo-pattern {
+            background-color: #FDFBF7;
+            background-image: radial-gradient(#CEA376 0.75px, transparent 0.75px), radial-gradient(#CEA376 0.75px, #FDFBF7 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .wood-gradient {
+            background: linear-gradient(135deg, #5A3825 0%, #311C11 100%);
+        }
+
+        .glass-brown {
+            background: rgba(49, 28, 17, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(223, 198, 167, 0.22);
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #F59E0B;
+            border: 3px solid #311C11;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #885330;
+            border-radius: 999px;
+        }
+
+        .firefly {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(251,191,36,0.9) 0%, rgba(251,191,36,0) 70%);
+            pointer-events: none;
+            animation: drift linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-120px) translateX(40px) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-earth-50 text-earth-950 font-sans antialiased selection:bg-amberpeak-500 selection:text-earth-950 overflow-x-hidden">
+
+    <!-- PROGRESS BAR PENDAKIAN (ALTITUDE METER) -->
+    <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-earth-900/20">
+        <div id="altitude-progress" class="h-full bg-gradient-to-r from-amberpeak-500 via-earth-500 to-forest-500 w-0 transition-all duration-150"></div>
+    </div>
+
+    <!-- FLOATING NAVBAR -->
+    <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-6xl rounded-2xl glass-brown text-earth-50 px-4 py-3 shadow-2xl transition-all duration-300">
+        <div class="flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amberpeak-400 to-earth-600 flex items-center justify-center text-earth-950 shadow-md group-hover:rotate-6 transition-transform">
+                    <i data-lucide="mountain-snow" class="w-6 h-6 stroke-[2.2]"></i>
+                </div>
+                <div>
+                    <span class="font-serif font-bold text-base sm:text-lg tracking-tight block leading-none text-earth-50">Tapak Rimba</span>
+                    <span class="text-[10px] uppercase tracking-widest text-amberpeak-400 font-semibold">Outdoor Gear Semarang</span>
+                </div>
+            </a>
+
+            <!-- Menu Navigasi Pelanggan -->
+            <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-earth-200">
+                <a href="#keunggulan" class="hover:text-amberpeak-400 transition-colors">Kenapa Kami</a>
+                <a href="#destinasi" class="hover:text-amberpeak-400 transition-colors">Panduan Gunung</a>
+                <a href="#katalog" class="hover:text-amberpeak-400 transition-colors">Katalog & Harga</a>
+                <a href="#cara-sewa" class="hover:text-amberpeak-400 transition-colors">Cara Sewa</a>
+                <a href="#lokasi" class="hover:text-amberpeak-400 transition-colors">Basecamp</a>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden sm:flex items-center gap-1.5 bg-earth-900/80 border border-earth-700/60 px-3 py-1.5 rounded-xl text-xs font-mono text-amberpeak-400">
+                    <i data-lucide="compass" class="w-3.5 h-3.5 animate-spin-slow"></i>
+                    <span id="mdpl-counter">0 MDPL</span>
+                </div>
+
+                <button id="sound-toggle" onclick="toggleNatureSound()" title="Putar Suara Angin Gunung" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-earth-800 hover:bg-earth-700 border border-earth-600 text-earth-100 text-xs font-semibold transition-all active:scale-95">
+                    <i id="sound-icon" data-lucide="volume-x" class="w-4 h-4 text-amberpeak-400"></i>
+                    <span class="hidden md:inline" id="sound-label">Suara Alam</span>
+                </button>
+
+                <a href="#katalog" class="px-3.5 py-2 rounded-xl bg-amberpeak-500 hover:bg-amberpeak-400 text-earth-950 font-bold text-xs sm:text-sm shadow-lg shadow-amberpeak-500/20 transition-all active:scale-95 flex items-center gap-1.5">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>Booking Alat (<span id="nav-cart-count">1</span>)</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO SECTION PARALAKS GUNUNG -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 overflow-hidden bg-gradient-to-b from-[#231209] via-[#472918] to-[#7D4E32] text-earth-50">
+        <div id="fireflies-container" class="absolute inset-0 overflow-hidden pointer-events-none z-10"></div>
+
+        <!-- Matahari Hangat -->
+        <div id="parallax-sun" class="absolute top-28 right-[12%] w-48 h-48 sm:w-72 sm:h-72 rounded-full bg-gradient-to-tr from-amberpeak-600/30 via-amberpeak-400/50 to-earth-100/80 blur-md pointer-events-none transition-transform duration-75"></div>
+
+        <!-- Konten Utama Hero -->
+        <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 text-center my-auto pt-6 pb-24">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-earth-900/75 border border-amberpeak-400/40 text-amberpeak-300 text-xs sm:text-sm font-semibold mb-6 shadow-lg backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+                <span>Buka Setiap Hari 08.00 – 21.00 WIB • Tembalang & Banyumanik, Semarang</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6 drop-shadow-xl">
+                Siap Muncak Tanpa Ribet,<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberpeak-300 via-earth-200 to-amberpeak-400">
+                    Alat Bersih & Siap Tempur.
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-earth-200 text-base sm:text-lg lg:text-xl leading-relaxed mb-8 font-normal">
+                Sewa perlengkapan gunung & camping terlengkap di Semarang. Mulai dari satuan hingga paket komplit untuk <strong class="text-white">Ungaran, Merbabu, Prau, Andong, Sindoro & Sumbing</strong>. Bisa antar-jemput sampai depan kos!
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+                <a href="#katalog" class="px-7 py-4 rounded-2xl bg-amberpeak-500 hover:bg-amberpeak-400 text-earth-950 font-bold text-base shadow-xl shadow-amberpeak-500/25 transition-all hover:-translate-y-1 flex items-center gap-2">
+                    <i data-lucide="backpack" class="w-5 h-5"></i>
+                    <span>Pilih Alat & Hitung Biaya Sewa</span>
+                </a>
+                <a href="https://wa.me/6281558054408?text=Halo%20Admin%20Tapak%20Rimba%20Outdoor%20Semarang!%20Saya%20mau%20tanya%20ketersediaan%20alat%20gunung." target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-2xl bg-forest-600 hover:bg-forest-500 border border-forest-400/40 text-white font-semibold text-base shadow-xl transition-all hover:-translate-y-1 flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Chat WhatsApp Admin</span>
+                </a>
+            </div>
+
+            <!-- 4 Keunggulan Cepat Pelanggan -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto">
+                <div class="glass-brown p-4 sm:p-5 rounded-2xl text-left hover:border-amberpeak-400/50 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs uppercase tracking-wider text-amberpeak-300 font-bold">Hari ke-2 Dst</span>
+                        <i data-lucide="percent" class="w-5 h-5 text-amberpeak-400"></i>
+                    </div>
+                    <div class="font-serif text-2xl sm:text-3xl font-bold text-white">Cuma 70%</div>
+                    <div class="text-xs text-earth-300 mt-1">Lebih hemat untuk trip multi-hari</div>
+                </div>
+
+                <div class="glass-brown p-4 sm:p-5 rounded-2xl text-left hover:border-amberpeak-400/50 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs uppercase tracking-wider text-amberpeak-300 font-bold">Mahasiswa KTM</span>
+                        <i data-lucide="graduation-cap" class="w-5 h-5 text-amberpeak-400"></i>
+                    </div>
+                    <div class="font-serif text-2xl sm:text-3xl font-bold text-amberpeak-300">Ekstra 5%</div>
+                    <div class="text-xs text-earth-300 mt-1">Diskon tambahan + promo 3–5 hari</div>
+                </div>
+
+                <div class="glass-brown p-4 sm:p-5 rounded-2xl text-left hover:border-amberpeak-400/50 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs uppercase tracking-wider text-amberpeak-300 font-bold">Higienis</span>
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amberpeak-400"></i>
+                    </div>
+                    <div class="font-serif text-2xl sm:text-3xl font-bold text-white">Cuci Rutin</div>
+                    <div class="text-xs text-earth-300 mt-1">Sleeping bag wangi & tenda kering</div>
+                </div>
+
+                <div class="glass-brown p-4 sm:p-5 rounded-2xl text-left hover:border-amberpeak-400/50 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs uppercase tracking-wider text-amberpeak-300 font-bold">Layanan Antar</span>
+                        <i data-lucide="truck" class="w-5 h-5 text-amberpeak-400"></i>
+                    </div>
+                    <div class="font-serif text-2xl sm:text-3xl font-bold text-white">Se-Semarang</div>
+                    <div class="text-xs text-earth-300 mt-1">Ongkir ringan Rp 15rb – 30rb</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LAYERED SVG MOUNTAINS -->
+        <div class="absolute bottom-0 left-0 right-0 w-full pointer-events-none z-10 leading-none">
+            <svg id="mountain-back" class="w-full h-36 sm:h-56 md:h-72 text-[#8C5A3C] opacity-70 transition-transform duration-100" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,224L80,192C160,160,320,96,480,106.7C640,117,800,203,960,208C1120,213,1280,139,1360,101.3L1440,64L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+            </svg>
+            <svg id="mountain-mid" class="w-full h-28 sm:h-44 md:h-56 -mt-24 sm:-mt-40 text-[#5A3825] transition-transform duration-100" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,128L120,165.3C240,203,480,277,720,261.3C960,245,1200,139,1320,85.3L1440,32L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+            </svg>
+            <svg class="w-full h-20 sm:h-32 -mt-16 sm:-mt-28 text-earth-50" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,256L90,234.7C180,213,360,171,540,176C720,181,900,235,1080,245.3C1260,256,1350,224,1440,208L1440,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. KENAPA SEWA DI TAPAK RIMBA (VALUE UNTUK PENDAKI) -->
+    <!-- ===================================================================== -->
+    <section id="keunggulan" class="py-20 topo-pattern relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-earth-600 bg-earth-200/80 px-3.5 py-1.5 rounded-full">Sahabat Perjalananmu</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-earth-950 mt-4 mb-4">Muncak Nyaman Tanpa Bikin Kantong Bolong</h2>
+                <p class="text-earth-700 text-base sm:text-lg">
+                    Nggak perlu beli gear jutaan rupiah kalau mendakinya cuma sebulan sekali. Semua kebutuhanmu tersedia lengkap dan terawat di basecamp kami.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-earth-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amberpeak-100 text-amberpeak-700 flex items-center justify-center mb-4">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-earth-950 mb-2">Bersih, Wangi & Anti-Jamur</h3>
+                    <p class="text-earth-700 text-sm leading-relaxed">
+                        Sleeping bag dicuci berkala, sepatu didisinfeksi, dan tenda selalu dijemur kering serta dicek frame & resletingnya sebelum kamu bawa.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-earth-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-forest-500/15 text-forest-700 flex items-center justify-center mb-4">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-earth-950 mb-2">Konsultasi Rute Gratis</h3>
+                    <p class="text-earth-700 text-sm leading-relaxed">
+                        Pemula dan bingung pilih jalur atau alat yang pas? Admin kami siap kasih rekomendasi gear & info update cuaca basecamp tujuanmu.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-earth-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-earth-200 text-earth-800 flex items-center justify-center mb-4">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-earth-950 mb-2">Logistik One-Stop</h3>
+                    <p class="text-earth-700 text-sm leading-relaxed">
+                        Sekalian ambil alat, kamu bisa langsung beli gas kaleng, korek, tisu basah, mie instan, minuman energi, hingga obat P3K standar eceran!
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-earth-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amberpeak-500/20 text-earth-900 flex items-center justify-center mb-4">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-earth-950 mb-2">Kartu Member & Referral</h3>
+                    <p class="text-earth-700 text-sm leading-relaxed">
+                        Setiap 5 kali sewa, <strong>GRATIS</strong> sewa 1 Sleeping Bag atau Headlamp! Ajak temanmu sewa juga dapat potongan langsung Rp 10.000.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. PANDUAN DESTINASI GUNUNG SEKITAR SEMARANG (INTERAKTIF) -->
+    <!-- ===================================================================== -->
+    <section id="destinasi" class="py-20 bg-earth-950 text-earth-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 40px, #CEA376 41px, transparent 42px);"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amberpeak-400 bg-earth-900 border border-earth-700 px-3.5 py-1.5 rounded-full">Rekomendasi Gear Per Gunung</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-4">Mau Muncak Ke Mana Akhir Pekan Ini?</h2>
+                    <p class="text-earth-300 text-base mt-2 max-w-xl">
+                        Pilih gunung tujuanmu di bawah ini untuk melihat estimasi waktu tempuh dari Semarang dan rekomendasi perlengkapan wajibnya!
+                    </p>
+                </div>
+                <div class="bg-earth-900/90 border border-earth-700 px-4 py-3 rounded-2xl flex items-center gap-3">
+                    <i data-lucide="map-pin" class="w-7 h-7 text-amberpeak-400"></i>
+                    <div>
+                        <div class="text-xs text-earth-400">Start Point</div>
+                        <div class="font-bold text-sm text-white">Kota Semarang, Jateng</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selector 8 Gunung -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 mb-8" id="mountain-selector"></div>
+
+            <!-- Spotlight Gunung Terpilih -->
+            <div class="bg-gradient-to-br from-earth-900 to-[#26140B] border border-earth-700/80 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <span id="mt-elevation" class="px-3 py-1 rounded-full bg-amberpeak-500 text-earth-950 font-bold text-xs">2.050 MDPL</span>
+                            <span id="mt-distance" class="px-3 py-1 rounded-full bg-earth-800 text-earth-200 text-xs font-medium">⏱️ ± 45 Menit dari Semarang</span>
+                            <span id="mt-level" class="px-3 py-1 rounded-full bg-forest-600/40 text-green-300 border border-forest-500/40 text-xs font-medium">Level: Pemula & Keluarga</span>
+                        </div>
+                        <h3 id="mt-name" class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">Gunung Ungaran</h3>
+                        <p id="mt-desc" class="text-earth-200 text-sm sm:text-base leading-relaxed mb-6">
+                            Cocok banget buat pendakian santai akhir pekan lewat Basecamp Mawar, Perantunan, atau Umbul Sidomukti. Jalurnya bersahabat dengan pemandangan kota Semarang & Rawa Pening dari puncak.
+                        </p>
+                        <div class="bg-earth-950/60 border border-earth-800 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs uppercase tracking-wider text-amberpeak-400 font-bold mb-1">🎒 Rekomendasi Alat Wajib:</div>
+                                <div id="mt-rec-pkg" class="text-white font-semibold text-sm">Paket Duo Camping (Rp 130.000) atau Tenda 2P + Sleeping Bag + Kompor</div>
+                            </div>
+                            <a href="#katalog" class="px-4 py-2.5 rounded-xl bg-amberpeak-500 hover:bg-amberpeak-400 text-earth-950 font-bold text-xs whitespace-nowrap text-center transition-all">
+                                Pilih Alatnya →
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Grafik Profil Ketinggian -->
+                    <div class="lg:col-span-5 bg-earth-950/80 border border-earth-800 rounded-2xl p-5 flex flex-col items-center justify-center">
+                        <div class="text-xs text-earth-400 uppercase tracking-widest mb-2 font-semibold">Elevasi Puncak</div>
+                        <svg viewBox="0 0 300 160" class="w-full h-40">
+                            <defs>
+                                <linearGradient id="peakGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.8"/>
+                                    <stop offset="100%" stop-color="#5A3825" stop-opacity="0.2"/>
+                                </linearGradient>
+                            </defs>
+                            <line x1="20" y1="30" x2="280" y2="30" stroke="#6E432A" stroke-dasharray="4" stroke-width="1"/>
+                            <line x1="20" y1="80" x2="280" y2="80" stroke="#6E432A" stroke-dasharray="4" stroke-width="1"/>
+                            <line x1="20" y1="130" x2="280" y2="130" stroke="#6E432A" stroke-width="1"/>
+                            <polygon id="mt-svg-poly" points="30,130 150,65 270,130" fill="url(#peakGrad)" stroke="#FBBF24" stroke-width="2.5" class="transition-all duration-500"/>
+                            <g id="mt-svg-flag" transform="translate(150, 65)" class="transition-all duration-500">
+                                <line x1="0" y1="0" x2="0" y2="-18" stroke="#FFF" stroke-width="2"/>
+                                <polygon points="0,-18 14,-13 0,-8" fill="#EF4444"/>
+                            </g>
+                            <text id="mt-svg-label" x="150" y="150" text-anchor="middle" fill="#DFC6A7" font-size="11" font-family="monospace">2.050 MDPL</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. KATALOG LENGKAP (SATUAN INDIVIDUAL & PAKET) + KALKULATOR BOOKING WA -->
+    <!-- ===================================================================== -->
+    <section id="katalog" class="py-20 topo-pattern">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-earth-600 bg-earth-200/80 px-3.5 py-1.5 rounded-full">Daftar Harga Sewa Per 24 Jam</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-earth-950 mt-4 mb-4">Katalog Alat Satuan & Paket Hemat</h2>
+                <p class="text-earth-700 text-base sm:text-lg">
+                    Bisa sewa <strong>satuan per item</strong> sesuai kekuranganmu, atau ambil <strong>paket hemat</strong> biar praktis. Klik <em>"+ Tambah"</em> untuk menghitung total biaya dan langsung pesan via WhatsApp!
+                </p>
+            </div>
+
+            <!-- Search Bar & Filter Kategori -->
+            <div class="mb-8 space-y-4">
+                <div class="flex flex-col sm:flex-row gap-3 justify-between items-center">
+                    <!-- Filter Kategori -->
+                    <div class="flex flex-wrap gap-1.5 bg-earth-200/80 p-1.5 rounded-2xl w-full sm:w-auto">
+                        <button onclick="filterCatalog('semua')" id="cat-btn-semua" class="cat-btn px-3.5 py-2 rounded-xl bg-earth-900 text-white font-bold text-xs transition-all shadow">
+                            Semua (29)
+                        </button>
+                        <button onclick="filterCatalog('tas')" id="cat-btn-tas" class="cat-btn px-3.5 py-2 rounded-xl text-earth-800 hover:bg-earth-300/60 font-semibold text-xs transition-all">
+                            🎒 Tas & Tenda
+                        </button>
+                        <button onclick="filterCatalog('tidur')" id="cat-btn-tidur" class="cat-btn px-3.5 py-2 rounded-xl text-earth-800 hover:bg-earth-300/60 font-semibold text-xs transition-all">
+                            🛌 Tidur & Cuaca
+                        </button>
+                        <button onclick="filterCatalog('masak')" id="cat-btn-masak" class="cat-btn px-3.5 py-2 rounded-xl text-earth-800 hover:bg-earth-300/60 font-semibold text-xs transition-all">
+                            🍳 Masak & Camp
+                        </button>
+                        <button onclick="filterCatalog('pakaian')" id="cat-btn-pakaian" class="cat-btn px-3.5 py-2 rounded-xl text-earth-800 hover:bg-earth-300/60 font-semibold text-xs transition-all">
+                            🥾 Jaket & Sepatu
+                        </button>
+                        <button onclick="filterCatalog('paket')" id="cat-btn-paket" class="cat-btn px-3.5 py-2 rounded-xl text-earth-800 hover:bg-earth-300/60 font-semibold text-xs transition-all">
+                            🔥 Paket Hemat
+                        </button>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative w-full sm:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-earth-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="catalog-search" onkeyup="searchCatalog()" placeholder="Cari tenda, carrier, sepatu..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-earth-300 text-xs sm:text-sm focus:outline-none focus:border-amberpeak-500">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Kiri (7 Kolom): Grid Item Individual & Paket -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Diisi via JavaScript (Semua 23 Item Individual + 6 Paket) -->
+                    </div>
+
+                    <!-- Info Logistik Pendakian -->
+                    <div class="bg-earth-100 border border-earth-300 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-serif font-bold text-earth-950 text-base flex items-center gap-2">
+                                <i data-lucide="shopping-cart" class="w-5 h-5 text-amberpeak-600"></i>
+                                Butuh Logistik Pendakian Sekalian?
+                            </h4>
+                            <p class="text-xs sm:text-sm text-earth-700 mt-1">
+                                Di basecamp tersedia eceran standar: <strong>Gas kaleng, korek, tisu basah, snack, minuman energi, mie instan, dan obat P3K ringan</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan (5 Kolom): Kalkulator & Checkout WhatsApp (Sticky) -->
+                <div class="lg:col-span-5 wood-gradient text-earth-50 p-6 sm:p-7 rounded-3xl shadow-2xl lg:sticky lg:top-24 border border-earth-700">
+                    <div class="flex items-center justify-between pb-4 border-b border-earth-700/80 mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amberpeak-500 text-earth-950 flex items-center justify-center">
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-lg text-white leading-tight">Keranjang & Estimasi Sewa</h3>
+                                <span class="text-xs text-earth-300">Hari ke-2 dst otomatis diskon 30% (tarif 70%)</span>
+                            </div>
+                        </div>
+                        <button onclick="clearCart()" class="text-xs text-earth-300 hover:text-amberpeak-400 underline">Kosongkan</button>
+                    </div>
+
+                    <!-- Kontrol Durasi, Tanggal & Status Mahasiswa -->
+                    <div class="space-y-4 mb-5">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-earth-200">Lama Sewa:</span>
+                                <span id="rent-days-label" class="text-amberpeak-400 font-bold text-sm">2 Hari (1 Malam)</span>
+                            </div>
+                            <input type="range" id="rent-days" min="1" max="7" value="2" oninput="updateCartUI()" class="w-full">
+                            <div class="flex justify-between text-[10px] text-earth-400 mt-1">
+                                <span>1 Hari</span>
+                                <span>3 Hari (Disc 10%)</span>
+                                <span>5+ Hari (Disc 15%)</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] text-earth-300 mb-1">Rencana Ambil Alat:</label>
+                                <input type="date" id="pickup-date" class="w-full px-3 py-2 rounded-xl bg-earth-900/80 border border-earth-700 text-xs text-white focus:outline-none focus:border-amberpeak-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-earth-300 mb-1">Opsi Pengambilan:</label>
+                                <select id="delivery-option" class="w-full px-3 py-2 rounded-xl bg-earth-900/80 border border-earth-700 text-xs text-white focus:outline-none focus:border-amberpeak-500">
+                                    <option value="Ambil di Basecamp (Gratis)">Ambil di Basecamp</option>
+                                    <option value="Antar-Jemput Semarang (+15rb-30rb)">Antar-Jemput Semarang</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-earth-900/70 p-3 rounded-xl border border-earth-700">
+                            <label for="student-discount" class="text-xs font-medium text-earth-100 flex items-center gap-2 cursor-pointer">
+                                <i data-lucide="graduation-cap" class="w-4 h-4 text-amberpeak-400"></i>
+                                <span>Mahasiswa (KTM) / Member (+Diskon 5%)</span>
+                            </label>
+                            <input type="checkbox" id="student-discount" onchange="updateCartUI()" class="w-5 h-5 accent-amberpeak-500 rounded cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Daftar Item Terpilih -->
+                    <div id="cart-items" class="space-y-2 max-h-52 overflow-y-auto pr-1 mb-5"></div>
+
+                    <!-- Ringkasan Biaya -->
+                    <div class="bg-earth-950/75 p-4 rounded-2xl border border-earth-800 space-y-1.5 text-sm">
+                        <div class="flex justify-between text-earth-300 text-xs">
+                            <span>Tarif Hari Pertama (100%)</span>
+                            <span id="cart-base">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-earth-300 text-xs">
+                            <span>Hari Berikutnya (Tarif 70%)</span>
+                            <span id="cart-extra">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-green-400 text-xs font-medium">
+                            <span>Potongan Diskon</span>
+                            <span id="cart-discount">- Rp 0</span>
+                        </div>
+                        <div class="pt-2 border-t border-earth-800 flex justify-between items-baseline">
+                            <span class="font-bold text-earth-100">Estimasi Total</span>
+                            <span id="cart-total" class="font-serif text-2xl font-extrabold text-amberpeak-400">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Kirim Pesanan Langsung ke WhatsApp 6281558054408 -->
+                    <button onclick="checkoutWhatsApp()" class="w-full mt-5 py-3.5 px-4 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg shadow-green-900/40 transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Booking Sekarang via WhatsApp</span>
+                    </button>
+                    <p class="text-[11px] text-center text-earth-400 mt-2.5">
+                        Terhubung langsung ke WA Admin: <strong>0815-5805-4408</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CARA SEWA & SYARAT KETENTUAN (MUDAH & TRANSPARAN) -->
+    <!-- ===================================================================== -->
+    <section id="cara-sewa" class="py-20 bg-earth-100 border-y border-earth-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-earth-700 bg-earth-200 px-3.5 py-1.5 rounded-full">Alur & Ketentuan</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-earth-950 mt-4 mb-4">Cara Sewa Anti Ribet</h2>
+                <p class="text-earth-700 text-base sm:text-lg">
+                    Booking minimal <strong>H-1</strong> untuk akhir pekan dan <strong>H-3</strong> saat libur panjang agar stok alat favoritmu aman terkunci.
+                </p>
+            </div>
+
+            <!-- 4 Langkah Sewa -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+                <div class="bg-white p-6 rounded-3xl border border-earth-200 relative">
+                    <span class="w-8 h-8 rounded-full bg-earth-900 text-amberpeak-400 font-bold text-sm flex items-center justify-center mb-4">1</span>
+                    <h3 class="font-serif font-bold text-lg text-earth-950 mb-1.5">Pilih Alat & Booking</h3>
+                    <p class="text-xs sm:text-sm text-earth-700">Pilih alat satuan atau paket via katalog website ini lalu kirim list-nya ke WhatsApp admin.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-earth-200 relative">
+                    <span class="w-8 h-8 rounded-full bg-earth-900 text-amberpeak-400 font-bold text-sm flex items-center justify-center mb-4">2</span>
+                    <h3 class="font-serif font-bold text-lg text-earth-950 mb-1.5">Cek Kondisi Bersama</h3>
+                    <p class="text-xs sm:text-sm text-earth-700">Saat ambil di basecamp atau diantar, kita cek kelengkapan tenda, tiang, & resleting lewat checklist digital.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-earth-200 relative">
+                    <span class="w-8 h-8 rounded-full bg-earth-900 text-amberpeak-400 font-bold text-sm flex items-center justify-center mb-4">3</span>
+                    <h3 class="font-serif font-bold text-lg text-earth-950 mb-1.5">Bayar & Titip Identitas</h3>
+                    <p class="text-xs sm:text-sm text-earth-700">Pembayaran fleksibel (Tunai, QRIS, Transfer Bank, E-Wallet) dengan jaminan KTP/SIM/KTM asli.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-earth-200 relative">
+                    <span class="w-8 h-8 rounded-full bg-amberpeak-500 text-earth-950 font-bold text-sm flex items-center justify-center mb-4">4</span>
+                    <h3 class="font-serif font-bold text-lg text-earth-950 mb-1.5">Selamat Muncak!</h3>
+                    <p class="text-xs sm:text-sm text-earth-700">Nikmati perjalananmu! Kembalikan alat tepat waktu (tanpa perlu dicuci sendiri, biar tim kami yang urus).</p>
+                </div>
+            </div>
+
+            <!-- Box Syarat & Ketentuan Penting -->
+            <div class="wood-gradient text-earth-50 rounded-3xl p-6 sm:p-8 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-amberpeak-400 mb-3 flex items-center gap-2">
+                        <i data-lucide="file-check" class="w-5 h-5"></i>
+                        Syarat Jaminan & Deposit
+                    </h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-earth-200">
+                        <li>• <strong>Identitas Asli:</strong> Wajib meninggalkan KTP / SIM / KTM asli yang masih berlaku + foto data diri saat serah terima.</li>
+                        <li>• <strong>Deposit Keamanan:</strong> Khusus penyewaan tenda atau sepatu trekking dikenakan deposit Rp 50.000 – Rp 100.000 (dikembalikan 100% saat alat kembali normal).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-amberpeak-400 mb-3 flex items-center gap-2">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                        Ketentuan Pengembalian
+                    </h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-earth-200">
+                        <li>• <strong>Hitungan Sewa:</strong> Dihitung per 24 jam sejak waktu pengambilan alat.</li>
+                        <li>• <strong>Keterlambatan & Kerusakan:</strong> Denda keterlambatan 50% dari tarif sewa/hari. Kerusakan/kehilangan diganti sesuai biaya perbaikan/harga barang.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. LOKASI BASECAMP & JAM OPERASIONAL -->
+    <!-- ===================================================================== -->
+    <section id="lokasi" class="py-20 topo-pattern">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-3xl border border-earth-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amberpeak-600">Lokasi Basecamp</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-earth-950 mt-2 mb-4">Strategis di Jalur Menuju Puncak</h2>
+                        <p class="text-earth-700 text-sm sm:text-base leading-relaxed mb-6">
+                            Berlokasi di kawasan <strong>Tembalang / Banyumanik, Kota Semarang</strong> — dekat dengan area kampus (Undip, Polines, Unnes) dan searah menuju jalur pendakian Ungaran, Telomoyo, Merbabu, Andong, hingga Dieng.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-earth-100 text-earth-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm text-earth-950">Jam Operasional</div>
+                                    <div class="text-xs sm:text-sm text-earth-600">Setiap Hari: 08.00 – 21.00 WIB (Bisa janji temu lebih awal/malam untuk jadwal keberangkatan pendakian)</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-earth-100 text-earth-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="truck" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm text-earth-950">Layanan Antar-Jemput Kota Semarang</div>
+                                    <div class="text-xs sm:text-sm text-earth-600">Mager keluar kos atau sibuk packing? Kami antar-jemput ke lokasi Anda dengan ongkir terjangkau Rp 15.000 – Rp 30.000.</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm text-earth-950">WhatsApp Fast Response</div>
+                                    <div class="text-xs sm:text-sm text-earth-600">+62 815-5805-4408 (Konsultasi alat, cek stok real-time & booking)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://wa.me/6281558054408?text=Halo%20Tapak%20Rimba%20Outdoor!%20Boleh%20shareloc%20lokasi%20basecamp%20di%20Semarang?" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-earth-900 hover:bg-earth-800 text-white font-bold text-sm transition-all flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amberpeak-400"></i>
+                            <span>Minta Shareloc Basecamp via WA</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi Peta Rute Visual -->
+                <div class="lg:col-span-5 wood-gradient text-earth-50 p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="text-xs uppercase tracking-widest text-amberpeak-400 font-bold">Promo Spesial</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-4">Klaim Diskon Pendakianmu!</h3>
+                        <div class="space-y-3">
+                            <div class="bg-earth-900/80 border border-earth-700 p-4 rounded-2xl">
+                                <div class="font-bold text-amberpeak-300 text-sm">🎓 Diskon Mahasiswa 5%</div>
+                                <p class="text-xs text-earth-300 mt-1">Tunjukkan KTM aktif saat pengambilan alat, langsung dapat potongan tambahan 5%.</p>
+                            </div>
+                            <div class="bg-earth-900/80 border border-earth-700 p-4 rounded-2xl">
+                                <div class="font-bold text-amberpeak-300 text-sm">🏕️ Sewa Lama Makin Murah</div>
+                                <p class="text-xs text-earth-300 mt-1">Durasi ≥ 3 hari diskon 10%, durasi ≥ 5 hari diskon 15% + tarif hari berikutnya cuma 70%!</p>
+                            </div>
+                            <div class="bg-earth-900/80 border border-earth-700 p-4 rounded-2xl">
+                                <div class="font-bold text-amberpeak-300 text-sm">🤝 Paket Grup / UKM Kampus</div>
+                                <p class="text-xs text-earth-300 mt-1">Rombongan 10+ orang untuk diklat atau open trip? Hubungi admin untuk harga khusus grup!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. FOOTER & FLOATING WHATSAPP BUTTON -->
+    <!-- ===================================================================== -->
+    <footer class="wood-gradient text-earth-200 pt-14 pb-10 border-t border-earth-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <div class="flex items-center justify-center gap-2.5 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-amberpeak-500 text-earth-950 flex items-center justify-center">
+                    <i data-lucide="mountain-snow" class="w-6 h-6"></i>
+                </div>
+                <span class="font-serif text-2xl font-bold text-white">Tapak Rimba Outdoor</span>
+            </div>
+            <p class="max-w-lg mx-auto text-earth-300 text-sm mb-6">
+                Partner setia pendakian & camping di Kota Semarang. Alat terawat, harga bersahabat, siap menemani langkahmu hingga puncak.
+            </p>
+            <div class="flex justify-center gap-4 mb-8">
+                <a href="https://wa.me/6281558054408" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-2xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg transition-all flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp: 0815-5805-4408</span>
+                </a>
+            </div>
+            <div class="pt-6 border-t border-earth-800/80 text-xs text-earth-400">
+                © 2026 Tapak Rimba Outdoor Semarang • Rental Alat Gunung, Camping & Trekking
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick Button -->
+    <a href="https://wa.me/6281558054408?text=Halo%20Admin%20Tapak%20Rimba%20Outdoor%20Semarang!%20Saya%20ingin%20sewa%20alat%20gunung." target="_blank" rel="noopener noreferrer" title="Chat WhatsApp Sekarang" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-600 hover:bg-green-500 text-white shadow-2xl flex items-center justify-center transition-transform hover:scale-110">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- Custom Toast Notification -->
+    <div id="custom-toast" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="wood-gradient text-earth-50 border border-amberpeak-400/50 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+            <div class="w-7 h-7 rounded-full bg-amberpeak-500 text-earth-950 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <div id="toast-message" class="text-xs sm:text-sm font-medium">Pesan notifikasi</div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC -->
+    <!-- ===================================================================== -->
+    <script>
+        lucide.createIcons();
+
+        const WHATSAPP_NUMBER = '6281558054408';
+
+        const formatRp = (num) => {
+            return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById('custom-toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Set default tanggal besok
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('pickup-date').valueAsDate = tomorrow;
+
+        // 1. Efek Kunang-kunang & Parallax
+        function createFireflies() {
+            const container = document.getElementById('fireflies-container');
+            for (let i = 0; i < 20; i++) {
+                const f = document.createElement('div');
+                f.className = 'firefly';
+                const size = Math.random() * 6 + 3;
+                f.style.width = size + 'px';
+                f.style.height = size + 'px';
+                f.style.left = Math.random() * 100 + '%';
+                f.style.bottom = Math.random() * 40 + '%';
+                f.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                f.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(f);
+            }
+        }
+        createFireflies();
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+
+            document.getElementById('altitude-progress').style.width = progress + '%';
+            const mdpl = Math.round((progress / 100) * 3142);
+            document.getElementById('mdpl-counter').innerText = mdpl.toLocaleString('id-ID') + ' MDPL';
+
+            const sun = document.getElementById('parallax-sun');
+            const mBack = document.getElementById('mountain-back');
+            const mMid = document.getElementById('mountain-mid');
+            if (scrollY < 900) {
+                if (sun) sun.style.transform = `translateY(${scrollY * 0.25}px)`;
+                if (mBack) mBack.style.transform = `translateY(${scrollY * 0.15}px)`;
+                if (mMid) mMid.style.transform = `translateY(${scrollY * 0.08}px)`;
+            }
+        });
+
+        // 2. Suara Alam (Tone.js)
+        let isSoundPlaying = false;
+        let noiseNode = null;
+        let filterNode = null;
+
+        async function toggleNatureSound() {
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+
+            if (!isSoundPlaying) {
+                await Tone.start();
+                noiseNode = new Tone.Noise("pink").start();
+                filterNode = new Tone.AutoFilter({
+                    frequency: 0.15,
+                    baseFrequency: 180,
+                    octaves: 2.5
+                }).toDestination().start();
+
+                const vol = new Tone.Volume(-18);
+                noiseNode.connect(vol);
+                vol.connect(filterNode);
+
+                isSoundPlaying = true;
+                icon.setAttribute('data-lucide', 'volume-2');
+                label.innerText = 'Angin Gunung ON';
+                lucide.createIcons();
+                showToast('Suara angin pegunungan lembut diaktifkan 🍃');
+            } else {
+                if (noiseNode) noiseNode.stop();
+                isSoundPlaying = false;
+                icon.setAttribute('data-lucide', 'volume-x');
+                label.innerText = 'Suara Alam';
+                lucide.createIcons();
+            }
+        }
+
+        // 3. Panduan Destinasi 8 Gunung
+        const mountains = [
+            { name: 'Ungaran', mdpl: '2.050 MDPL', time: '± 45 Menit', level: 'Pemula & Keluarga', peakY: 65, desc: 'Cocok banget buat pendakian santai akhir pekan lewat Basecamp Mawar, Perantunan, atau Umbul Sidomukti. Jalurnya bersahabat dengan pemandangan kota Semarang & Rawa Pening dari puncak.', pkg: 'Tenda 2P (Rp 45rb) + Sleeping Bag (Rp 15rb) atau Paket Duo Camping (Rp 130rb)' },
+            { name: 'Telomoyo', mdpl: '1.894 MDPL', time: '± 1,5 Jam', level: 'Camping Santai', peakY: 75, desc: 'Spot terbaik buat camping ceria dan berburu lautan awan tanpa trek berat. Bawa kursi & meja lipat biar makin asyik ngopi di depan tenda!', pkg: 'Tenda 4P (Rp 75rb) + Kursi Lipat (Rp 10rb) + Meja Lipat (Rp 15rb)' },
+            { name: 'Andong', mdpl: '1.726 MDPL', time: '± 1,5 Jam', level: 'Pemula / Tek-tok', peakY: 82, desc: 'Gunung favorit pendaki pemula untuk bermalam 2 hari 1 malam dengan view 360 derajat gunung-gunung Jawa Tengah. Ringan dan ramah untuk pemula.', pkg: 'Carrier 40L (Rp 20rb) + Sleeping Bag (Rp 15rb) + Headlamp (Rp 10rb)' },
+            { name: 'Merbabu', mdpl: '3.142 MDPL', time: '± 2 Jam', level: 'Menengah (Sabana)', peakY: 32, desc: 'Terkenal dengan hamparan sabana luas (via Selo, Suwanting, Wekas, Thekelan). Suhu malam cukup dingin, wajib bawa jaket gunung tebal dan tenda double layer.', pkg: 'Tenda 2P/4P + Jaket Gunung (Rp 25rb) + Trekking Pole (Rp 15rb)' },
+            { name: 'Prau', mdpl: '2.590 MDPL', time: '± 2,5 Jam', level: 'Pemula - Menengah', peakY: 48, desc: 'Surga Golden Sunrise di dataran tinggi Dieng. Wajib siap perlengkapan anti-dingin lengkap seperti kupluk, sarung tangan, dan sleeping bag hangat.', pkg: 'Jaket Gunung (Rp 25rb) + Kupluk (Rp 5rb) + Sarung Tangan (Rp 5rb) + SB' },
+            { name: 'Sindoro', mdpl: '3.153 MDPL', time: '± 2,5 Jam', level: 'Menengah - Sulit', peakY: 30, desc: 'Jalur berbatu dan angin puncak yang kencang. Sangat disarankan memakai sepatu trekking dengan grip kuat, gaiter, dan flysheet tambahan.', pkg: 'Sepatu Trekking (Rp 30rb) + Gaiter (Rp 8rb) + Flysheet (Rp 15rb)' },
+            { name: 'Sumbing', mdpl: '3.371 MDPL', time: '± 2,5 Jam', level: 'Sulit / Ekspedisi', peakY: 22, desc: 'Salah satu puncak tertinggi di Jawa Tengah dengan trek menanjak panjang. Carrier 60L, trekking pole, dan matras angin bikin istirahatmu jauh lebih nyaman.', pkg: 'Carrier 60L (Rp 30rb) + Matras Angin (Rp 15rb) + Trekking Pole (Rp 15rb)' },
+            { name: 'Slamet', mdpl: '3.428 MDPL', time: '± 3,5 Jam', level: 'Ekspedisi Tinggi', peakY: 18, desc: 'Atap Jawa Tengah! Siapkan fisik dan perlengkapan lengkap tahan cuaca ekstrem. Pergi rombongan? Manfaatkan diskon grup 10+ orang!', pkg: 'Paket Pendaki Lengkap (Rp 100rb/hari) atau Paket Grup 10+ Orang' }
+        ];
+
+        function initMountains() {
+            const container = document.getElementById('mountain-selector');
+            container.innerHTML = mountains.map((m, idx) => `
+                <button onclick="selectMountain(${idx})" id="mt-btn-${idx}" class="mt-btn p-3 rounded-2xl border text-left transition-all ${idx === 0 ? 'bg-amberpeak-500 text-earth-950 border-amberpeak-400 font-bold shadow-lg' : 'bg-earth-900/80 text-earth-200 border-earth-800 hover:border-earth-600'}">
+                    <div class="text-[10px] opacity-80">${m.mdpl}</div>
+                    <div class="font-serif text-sm sm:text-base truncate">${m.name}</div>
+                </button>
+            `).join('');
+        }
+
+        function selectMountain(idx) {
+            const m = mountains[idx];
+            document.getElementById('mt-name').innerText = 'Gunung ' + m.name;
+            document.getElementById('mt-elevation').innerText = m.mdpl;
+            document.getElementById('mt-distance').innerText = '⏱️ ' + m.time + ' dari Semarang';
+            document.getElementById('mt-level').innerText = 'Level: ' + m.level;
+            document.getElementById('mt-desc').innerText = m.desc;
+            document.getElementById('mt-rec-pkg').innerText = m.pkg;
+
+            document.getElementById('mt-svg-poly').setAttribute('points', `30,130 150,${m.peakY} 270,130`);
+            document.getElementById('mt-svg-flag').setAttribute('transform', `translate(150, ${m.peakY})`);
+            document.getElementById('mt-svg-label').textContent = m.mdpl;
+
+            document.querySelectorAll('.mt-btn').forEach((btn, i) => {
+                btn.className = i === idx
+                    ? 'mt-btn p-3 rounded-2xl border text-left transition-all bg-amberpeak-500 text-earth-950 border-amberpeak-400 font-bold shadow-lg'
+                    : 'mt-btn p-3 rounded-2xl border text-left transition-all bg-earth-900/80 text-earth-200 border-earth-800 hover:border-earth-600';
+            });
+        }
+        initMountains();
+
+        // 4. KATALOG LENGKAP: SEMUA 23 ITEM INDIVIDUAL + 6 PAKET HEMAT
+        const catalogData = [
+            // 5.1 Tas dan Shelter (7 Item Individual)
+            { id: 't1', cat: 'tas', name: 'Carrier 60L', price: 30000, badge: 'Satuan • Tas', desc: 'Kapasitas besar untuk pendakian 2-4 hari, backsystem nyaman & kokoh.' },
+            { id: 't2', cat: 'tas', name: 'Carrier 40L / Daypack', price: 20000, badge: 'Satuan • Tas', desc: 'Ringkas & pas untuk tek-tok atau pendakian 2 hari 1 malam.' },
+            { id: 't3', cat: 'tas', name: 'Cover Bag', price: 5000, badge: 'Satuan • Aksesoris', desc: 'Pelindung carrier waterproof dari hujan dan lumpur jalur.' },
+            { id: 't4', cat: 'tas', name: 'Tenda Kapasitas 2 Orang', price: 45000, badge: 'Satuan • Tenda', desc: 'Double layer tahan badai & hujan gunung, ringan dibawa.' },
+            { id: 't5', cat: 'tas', name: 'Tenda Kapasitas 4 Orang', price: 75000, badge: 'Satuan • Tenda', desc: 'Ruang lega untuk rombongan 4 orang atau camping keluarga.' },
+            { id: 't6', cat: 'tas', name: 'Flysheet / Tarp', price: 15000, badge: 'Satuan • Shelter', desc: 'Pelindung tambahan area masak atau teras depan tenda.' },
+            { id: 't7', cat: 'tas', name: 'Hammock', price: 15000, badge: 'Satuan • Santai', desc: 'Ayunan gantung kuat lengkap dengan tali webbing untuk bersantai.' },
+
+            // 5.2 Tidur dan Perlindungan Cuaca (6 Item Individual)
+            { id: 'c1', cat: 'tidur', name: 'Sleeping Bag', price: 15000, badge: 'Satuan • Tidur', desc: 'Bahan polar/dacron hangat, selalu dicuci bersih & wangi.' },
+            { id: 'c2', cat: 'tidur', name: 'Matras Gulung', price: 8000, badge: 'Satuan • Tidur', desc: 'Alas tidur spon standar penahan dingin dari tanah.' },
+            { id: 'c3', cat: 'tidur', name: 'Matras Angin', price: 15000, badge: 'Satuan • Tidur', desc: 'Empuk, ringan, dan hemat ruang di dalam tas carrier.' },
+            { id: 'c4', cat: 'tidur', name: 'Jas Hujan / Ponco', price: 10000, badge: 'Satuan • Cuaca', desc: 'Wajib bawa untuk antisipasi hujan mendadak di jalur pendakian.' },
+            { id: 'c5', cat: 'tidur', name: 'Sarung Tangan Gunung', price: 5000, badge: 'Satuan • Cuaca', desc: 'Menjaga jari tetap hangat saat suhu dingin atau summit attack.' },
+            { id: 'c6', cat: 'tidur', name: 'Kupluk / Balaclava', price: 5000, badge: 'Satuan • Cuaca', desc: 'Penutup kepala dan telinga dari terpaan angin dingin puncak.' },
+
+            // 5.3 Masak dan Peralatan Camp (7 Item Individual)
+            { id: 'm1', cat: 'masak', name: 'Kompor Portable + Holder', price: 15000, badge: 'Satuan • Masak', desc: 'Kompor mini windproof praktis dengan api stabil.' },
+            { id: 'm2', cat: 'masak', name: 'Nesting / Cooking Set', price: 15000, badge: 'Satuan • Masak', desc: 'Set panci, wajan penggorengan & mangkuk lipat aluminium.' },
+            { id: 'm3', cat: 'masak', name: 'Lampu Tenda / Lantern', price: 10000, badge: 'Satuan • Lampu', desc: 'Penerangan gantung di dalam tenda saat malam hari.' },
+            { id: 'm4', cat: 'masak', name: 'Headlamp', price: 10000, badge: 'Satuan • Lampu', desc: 'Lampu kepala terang untuk tracking malam & summit attack.' },
+            { id: 'm5', cat: 'masak', name: 'Kursi Lipat', price: 10000, badge: 'Satuan • Camp', desc: 'Kursi lipat portable kokoh untuk camping ceria.' },
+            { id: 'm6', cat: 'masak', name: 'Meja Lipat', price: 15000, badge: 'Satuan • Camp', desc: 'Meja portable ringkas untuk menyeduh kopi & makan bersama.' },
+            { id: 'm7', cat: 'masak', name: 'Trekking Pole (Sepasang)', price: 15000, badge: 'Satuan • Trekking', desc: 'Sepasang tongkat bantu keseimbangan & kurangi beban lutut.' },
+
+            // 5.4 Pakaian dan Alas Kaki (3 Item Individual)
+            { id: 'k1', cat: 'pakaian', name: 'Jaket Gunung', price: 25000, badge: 'Satuan • Pakaian', desc: 'Windproof & hangat, melindungi tubuh dari angin gunung.' },
+            { id: 'k2', cat: 'pakaian', name: 'Sepatu Trekking', price: 30000, badge: 'Satuan • Alas Kaki', desc: 'Sol anti-slip cengkeraman kuat, bersih & sudah didisinfeksi.' },
+            { id: 'k3', cat: 'pakaian', name: 'Gaiter / Pelindung Kaki', price: 8000, badge: 'Satuan • Alas Kaki', desc: 'Mencegah pasir, kerikil, dan air masuk ke dalam sepatu.' },
+
+            // 6. Paket Sewa Hemat (6 Paket)
+            { id: 'p1', cat: 'paket', name: 'Paket Pemula Solo', price: 60000, badge: 'Paket • Hemat Rp 8rb', desc: 'Carrier 60L, sleeping bag, matras, headlamp, jas hujan.' },
+            { id: 'p2', cat: 'paket', name: 'Paket Pendaki Lengkap', price: 100000, badge: 'Paket • Hemat Rp 15rb', desc: 'Paket Solo + jaket gunung, trekking pole, sarung tangan.' },
+            { id: 'p3', cat: 'paket', name: 'Paket Duo Camping', price: 130000, badge: 'Paket • Hemat Rp 20rb', desc: 'Tenda 2P, 2 sleeping bag, 2 matras, kompor, nesting, lantern.' },
+            { id: 'p4', cat: 'paket', name: 'Paket Squad 4 Orang', price: 220000, badge: 'Paket • Hemat Rp 35rb', desc: 'Tenda 4P, 4 SB, 4 matras, kompor, nesting, 2 lantern, flysheet.' },
+            { id: 'p5', cat: 'paket', name: 'Paket Camping Keluarga', price: 200000, badge: 'Paket • Hemat Rp 30rb', desc: 'Tenda 4P, sleeping bag, matras, kursi, meja, lantern, kompor.' },
+            { id: 'p6', cat: 'paket', name: 'Paket Grup/Komunitas (10+ Org)', price: 500000, badge: 'Paket • Diskon 10%', desc: 'Kebutuhan rombongan / diklat kampus (hubungi admin untuk rincian).' }
+        ];
+
+        let currentCategory = 'semua';
+        let cart = [
+            { id: 't4', name: 'Tenda Kapasitas 2 Orang', price: 45000, qty: 1 }
+        ];
+
+        function renderCatalog(items) {
+            const grid = document.getElementById('catalog-grid');
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-2 text-center py-10 text-earth-600 text-sm bg-white rounded-2xl border border-earth-200">Item tidak ditemukan. Coba kata kunci lain!</div>`;
+                return;
+            }
+            grid.innerHTML = items.map(item => `
+                <div class="bg-white p-5 rounded-2xl border border-earth-200 hover:border-amberpeak-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${item.cat === 'paket' ? 'bg-amberpeak-100 text-amberpeak-800' : 'bg-earth-100 text-earth-700'}">${item.badge}</span>
+                            <span class="font-serif font-bold text-earth-900 text-base">${formatRp(item.price)}<span class="text-[11px] font-sans font-normal text-earth-500">/24j</span></span>
+                        </div>
+                        <h4 class="font-bold text-earth-950 text-base mb-1">${item.name}</h4>
+                        <p class="text-xs text-earth-600 leading-relaxed mb-4">${item.desc}</p>
+                    </div>
+                    <button onclick="addToCart('${item.id}')" class="w-full py-2.5 px-3 rounded-xl bg-earth-100 hover:bg-amberpeak-500 text-earth-900 hover:text-earth-950 font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Tambah ke Keranjang</span>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterCatalog(category) {
+            currentCategory = category;
+            document.getElementById('catalog-search').value = '';
+
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.className = 'cat-btn px-3.5 py-2 rounded-xl text-earth-800 hover:bg-earth-300/60 font-semibold text-xs transition-all';
+            });
+            document.getElementById('cat-btn-' + category).className = 'cat-btn px-3.5 py-2 rounded-xl bg-earth-900 text-white font-bold text-xs transition-all shadow';
+
+            const filtered = category === 'semua'
+                ? catalogData
+                : catalogData.filter(item => item.cat === category);
+            renderCatalog(filtered);
+        }
+
+        function searchCatalog() {
+            const q = document.getElementById('catalog-search').value.toLowerCase().trim();
+            const baseList = currentCategory === 'semua'
+                ? catalogData
+                : catalogData.filter(item => item.cat === currentCategory);
+            const filtered = baseList.filter(item =>
+                item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+            );
+            renderCatalog(filtered);
+        }
+
+        function addToCart(id) {
+            const product = catalogData.find(p => p.id === id);
+            if (!product) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`+ ${product.name} masuk keranjang`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const days = parseInt(document.getElementById('rent-days').value);
+            const isStudent = document.getElementById('student-discount').checked;
+            document.getElementById('rent-days-label').innerText = `${days} Hari (${Math.max(0, days - 1)} Malam)`;
+
+            const totalItemsCount = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('nav-cart-count').innerText = totalItemsCount;
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-6 text-xs text-earth-400 border border-dashed border-earth-700 rounded-xl">Keranjang masih kosong. Klik "+ Tambah ke Keranjang" pada alat yang ingin disewa.</div>`;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between bg-earth-900/60 border border-earth-800 px-3.5 py-2.5 rounded-xl text-xs">
+                        <div class="pr-2">
+                            <div class="font-bold text-white">${item.name}</div>
+                            <div class="text-earth-400">${formatRp(item.price)} / 24 jam</div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-earth-800 hover:bg-earth-700 flex items-center justify-center font-bold">-</button>
+                            <span class="font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-earth-800 hover:bg-earth-700 flex items-center justify-center font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const dailyBase = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const extraDaysCost = days > 1 ? dailyBase * 0.7 * (days - 1) : 0;
+            const subtotal = dailyBase + extraDaysCost;
+
+            let discountRate = 0;
+            if (days >= 5) discountRate += 0.15;
+            else if (days >= 3) discountRate += 0.10;
+            if (isStudent) discountRate += 0.05;
+
+            const discountAmount = subtotal * discountRate;
+            const finalTotal = subtotal - discountAmount;
+
+            document.getElementById('cart-base').innerText = formatRp(dailyBase);
+            document.getElementById('cart-extra').innerText = formatRp(extraDaysCost);
+            document.getElementById('cart-discount').innerText = discountRate > 0
+                ? `- ${formatRp(discountAmount)} (${Math.round(discountRate * 100)}%)`
+                : 'Rp 0';
+            document.getElementById('cart-total').innerText = formatRp(finalTotal);
+
+            return { days, isStudent, finalTotal };
+        }
+
+        // Kirim Pesanan Terformat ke WhatsApp 6281558054408
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Pilih minimal 1 alat atau paket dulu ya!');
+                return;
+            }
+            const { days, isStudent, finalTotal } = updateCartUI();
+            const pickupDate = document.getElementById('pickup-date').value || 'Belum ditentukan';
+            const deliveryOpt = document.getElementById('delivery-option').value;
+
+            const itemListText = cart.map((item, i) => `${i + 1}. ${item.name} (${item.qty}x) — ${formatRp(item.price)}/hari`).join('\n');
+
+            const message = `Halo Admin *Tapak Rimba Outdoor Semarang*! 🏔️\nSaya ingin cek ketersediaan & booking alat berikut:\n\n` +
+                `*Daftar Alat:*\n${itemListText}\n\n` +
+                `• *Durasi Sewa:* ${days} Hari\n` +
+                `• *Rencana Ambil:* ${pickupDate}\n` +
+                `• *Pengambilan:* ${deliveryOpt}\n` +
+                `• *Diskon Mahasiswa/Member:* ${isStudent ? 'Ya (+5%)' : 'Tidak'}\n` +
+                `• *Estimasi Total:* *${formatRp(finalTotal)}*\n\n` +
+                `Mohon info ketersediaan stoknya ya Min. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        filterCatalog('semua');
+        updateCartUI();
+    </script>
+</body>
+</html>
