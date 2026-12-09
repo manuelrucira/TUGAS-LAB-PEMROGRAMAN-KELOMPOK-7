@@ -26,8 +26,8 @@ Sebuah masalah dinyatakan **GUGUR** apabila memenuhi salah satu dari kriteria be
    - *Masalah:* Peternak skala kecil-menengah kesulitan memantau harga pasar wajar dan menjangkau pembeli langsung tanpa rantai tengkulak berlapis, terutama menjelang hari besar keagamaan atau kebutuhan aqiqah/kurban.
    - *Alasan Lolos:* Nilai transaksi per unit besar, masalah ketimpangan informasi sangat nyata di daerah sekitar.
 5. **Meja Kita (Manajemen Pesanan, Reservasi, & Kolaborasi Ruang Makan/Kafe)**
-   - *Masalah:* Warung makan dan kafe skala menengah di sekitar kampus kehilangan pelanggan saat jam sibuk karena antrean tidak teratur, salah catat pesanan meja, dan sulitnya mengelola reservasi rombongan.
-   - *Alasan Lolos:* Bisa langsung diuji coba (pilot) di kantin/kafe mitra sekitar kampus dengan biaya pengembangan rendah.
+   - *Masalah:* Pemesan katering untuk acara (ormawa, jurusan, kantor kecil, pengajian) sulit menemukan dan membandingkan katering terpercaya karena info harga, menu, dan minimal order tersebar di WhatsApp dan Instagram.         Sebaliknya, katering rumahan sulit dijangkau pemesan baru.
+   - *Alasan Lolos:* Tembalang padat mahasiswa dan acara kampus, jadi bisa langsung diuji coba dengan 10-15 katering mitra. Teknisnya sederhana dan biaya pengembangan rendah, lalu bisa diperluas ke daerah lain.
 
 ### 15 Calon Bisnis Pendukung (Lolos Saringan Awal)
 6. **TitipSini** – Penitipan barang dan paket sementara bagi penghuni kos saat libur semester.
