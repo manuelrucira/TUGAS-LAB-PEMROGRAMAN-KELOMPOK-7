@@ -13,9 +13,9 @@ Sebuah masalah dinyatakan **GUGUR** apabila memenuhi salah satu dari kriteria be
 ## 20 Calon Bisnis Lolos Saringan
 
 ### 5 Kandidat Prioritas Utama (Shortlist Akhir)
-1. **Tapak Rimba (Ekowisata & Perlengkapan Alam Terbuka)**
-   - *Masalah:* Pendaki pemula dan wisatawan alam kesulitan menemukan panduan jalur lokal yang akurat, informasi kuota/perizinan basecamp real-time, serta penyewaan alat terstandar di satu tempat.
-   - *Alasan Lolos:* Akses langsung ke komunitas pecinta alam lokal, frekuensi tinggi saat akhir pekan/libur, dan monetisasi jelas (komisi sewa & paket trip).
+1. **Tapak Rimba (Penyewaan & Penjualan Perlengkapan Outdoor)**
+   - *Masalah:* Pendaki, camper, dan pecinta aktivitas outdoor sering kali harus mengeluarkan biaya cukup besar untuk membeli perlengkapan yang hanya digunakan sesekali. Selain itu, mereka membutuhkan akses mudah terhadap penyewaan perlengkapan outdoor yang lengkap dan terjangkau, serta produk kebutuhan pendakian yang sering digunakan dan perlu dibeli ulang.
+   - *Alasan Lolos:* Memiliki target pasar yang jelas, yaitu pendaki, camper, dan komunitas pecinta alam. Permintaan berpotensi meningkat pada akhir pekan dan musim liburan, dengan peluang monetisasi melalui dua sumber pendapatan utama, yaitu penyewaan perlengkapan outdoor dan penjualan produk kebutuhan pendakian dengan frekuensi pembelian tinggi.
 2. **Charcoal (Kuliner Bakar / Olahan Arang & Briket)**
    - *Masalah:* Pelaku UMKM kuliner bakar (sate, ayam bakar, kafe) sering terkendala pasokan arang berkualitas yang stabil (tidak berasap pekat, panas tahan lama), sementara konsumen mencari pengalaman kuliner bakaran dengan standar higienis dan rasa konsisten.
    - *Alasan Lolos:* Permintaan berulang (repeat order) harian, bahan baku melimpah di sekitar, margin terukur.
