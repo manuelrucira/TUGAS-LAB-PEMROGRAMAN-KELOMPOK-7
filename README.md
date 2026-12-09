@@ -24,10 +24,10 @@ Berikut merupakan hasil pengembangan prototype website yang dibuat sebagai bagia
 
 | No. | Prototype | Link |
 |:---:|---|---|
-| 1 | Prototype Website 1 | [Visit Website](https://mail-rain-dui-adapter.trycloudflare.com/) |
-| 2 | Prototype Website 2 – Optiklia | [Visit Website](https://optiklia.com/) |
-| 3 | Prototype Website 3 – Indonesia Charcoal | [Visit Website](https://www.indonesiacharcoal.co.id/) |
-| 4 | Prototype Website 4 – Outdoor Tapak Rimba | [Visit Website](https://sites.google.com/view/tapakrimba) |
+| 1 | Website 1 | [Visit Website](https://mail-rain-dui-adapter.trycloudflare.com/) |
+| 2 | Website 2 – Optiklia | [Visit Website](https://optiklia.com/) |
+| 3 | Website 3 – Indonesia Charcoal | [Visit Website](https://www.indonesiacharcoal.co.id/) |
+| 4 | Website 4 – Outdoor Tapak Rimba | [Visit Website](https://sites.google.com/view/tapakrimba) |
 
 ## Project Documentation
 
